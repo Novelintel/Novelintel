@@ -1169,20 +1169,8 @@ osint_menu() {
     echo "[4] BLACKBIRD"
     echo "[5] MRHOLMES"
     echo "[6] GOOGLE DORKING"
-    echo "[7] OATHNET"
-    echo "[8] OSINT INDUSTRIES"
-    echo "[9] OSINT FRAMEWORK"
-    echo "[10] TRUE CALLER (Telegram bot)"
-    echo "[11] MAIGRETBOT (Telegram bot)"
-    echo "[12] LEAKBOT (Telegram bot)"
-    echo "[13] PENTESTER"
-    echo "[14] HOLEHE"
-    echo "[15] GHUNT"
-    echo "[16] MAILCAT"
-    echo "[17] MALTEGO"
-    echo "[18] MAIGRET"
-    echo "[19] NEXFIL"
-    echo "[20] RETURN"
+    echo "[7] ASTROSP TOOL LIST"
+    echo "[8] RETURN"
     echo
     read -p "> " o
 
@@ -1237,7 +1225,7 @@ osint_menu() {
         echo
         echo "Enter a full Google Dork query, you can also combine multiple queries."
         echo
-        echo "  filetype:pdf OR filetype:docx etc. \"Name, Email etc.\"" 
+        echo "  filetype:pdf OR filetype:docx etc. \"Name, Email etc.\""
         echo "  intext:Username etc. site:example.com"
         echo "  site:example.com \"Name, Email etc.\""
         echo "  cache:example.com \"Name, Email etc.\""
@@ -1258,69 +1246,17 @@ osint_menu() {
         xdg-open "https://www.google.com/search?q=$dork_encoded" >/dev/null 2>&1 &
         ;;
 
-      7)  xdg-open "https://oathnet.org/" >/dev/null 2>&1 & ;;
-      8)  xdg-open "https://www.osint.industries/" >/dev/null 2>&1 & ;;
-      9)  xdg-open "https://www.osintframework.com/" >/dev/null 2>&1 & ;;
-      10) xdg-open "https://t.me/true_caller" >/dev/null 2>&1 & ;;
-      11) xdg-open "https://t.me/osint_maigret_bot" >/dev/null 2>&1 & ;;
-      12) xdg-open "https://t.me/LeakLookup_bot" >/dev/null 2>&1 & ;;
-      13) xdg-open "https://pentester.com/" >/dev/null 2>&1 & ;;
-
-      14)
-        xterm \
-          -bg "$BG_COLOR" -fg "$FG_COLOR" \
-          -fa "DejaVu Sans Mono" -fs 12 \
-          -geometry 90x35 \
-          -e bash -c "cd holehe && holehe; exec bash" \
-          >/dev/null 2>&1 &
+      7)
+        xdg-open "https://github.com/Astrosp/Awesome-OSINT-List" >/dev/null 2>&1 &
         ;;
 
-      15)
-        xterm \
-          -bg "$BG_COLOR" -fg "$FG_COLOR" \
-          -fa "DejaVu Sans Mono" -fs 12 \
-          -geometry 90x35 \
-          -e bash -c "ghunt; exec bash" \
-          >/dev/null 2>&1 &
-        ;;
-
-      16)
-        xterm \
-          -bg "$BG_COLOR" -fg "$FG_COLOR" \
-          -fa "DejaVu Sans Mono" -fs 12 \
-          -geometry 90x35 \
-          -e bash -c "cd mailcat && ./mailcat.py; exec bash" \
-          >/dev/null 2>&1 &
-        ;;
-        
-        17)
-          maltego >/dev/null 2>&1 &
-        ;;
-        
-        18)
-           xterm \
-          -bg "$BG_COLOR" -fg "$FG_COLOR" \
-          -fa "DejaVu Sans Mono" -fs 12 \
-          -geometry 90x35 \
-          -e bash -c "cd maigret && maigret --help; exec bash" \
-          >/dev/null 2>&1 &
-        ;;
-        19)
-           xterm \
-          -bg "$BG_COLOR" -fg "$FG_COLOR" \
-          -fa "DejaVu Sans Mono" -fs 12 \
-          -geometry 90x35 \
-          -e bash -c "nexfil --help; exec bash" \
-          >/dev/null 2>&1 &
-        ;;
-        
-      20)
+      8)
         break
         ;;
+
     esac
   done
 }
-
 
 add_target_menu() {
   echo
