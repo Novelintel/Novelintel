@@ -1169,8 +1169,14 @@ osint_menu() {
     echo "[4] BLACKBIRD"
     echo "[5] MRHOLMES"
     echo "[6] GOOGLE DORKING"
-    echo "[7] ASTROSP TOOL LIST"
-    echo "[8] RETURN"
+    echo "[7] HOLEHE"
+    echo "[8] GHUNT"
+    echo "[9] MAILCAT"
+    echo "[10] MALTEGO"
+    echo "[11] MAIGRET"
+    echo "[12] NEXFIL"
+    echo "[13] ASTROSP TOOL LIST"
+    echo "[14] RETURN"
     echo
     read -p "> " o
 
@@ -1247,10 +1253,58 @@ osint_menu() {
         ;;
 
       7)
-        xdg-open "https://github.com/Astrosp/Awesome-OSINT-List" >/dev/null 2>&1 &
+        xterm \
+          -bg "$BG_COLOR" -fg "$FG_COLOR" \
+          -fa "DejaVu Sans Mono" -fs 12 \
+          -geometry 90x35 \
+          -e bash -c "cd holehe && holehe; exec bash" \
+          >/dev/null 2>&1 &
         ;;
 
       8)
+        xterm \
+          -bg "$BG_COLOR" -fg "$FG_COLOR" \
+          -fa "DejaVu Sans Mono" -fs 12 \
+          -geometry 90x35 \
+          -e bash -c "ghunt; exec bash" \
+          >/dev/null 2>&1 &
+        ;;
+
+      9)
+        xterm \
+          -bg "$BG_COLOR" -fg "$FG_COLOR" \
+          -fa "DejaVu Sans Mono" -fs 12 \
+          -geometry 90x35 \
+          -e bash -c "cd mailcat && ./mailcat.py; exec bash" \
+          >/dev/null 2>&1 &
+        ;;
+        
+        10)
+          maltego >/dev/null 2>&1 &
+        ;;
+        
+        11)
+           xterm \
+          -bg "$BG_COLOR" -fg "$FG_COLOR" \
+          -fa "DejaVu Sans Mono" -fs 12 \
+          -geometry 90x35 \
+          -e bash -c "cd maigret && maigret --help; exec bash" \
+          >/dev/null 2>&1 &
+        ;;
+        12)
+           xterm \
+          -bg "$BG_COLOR" -fg "$FG_COLOR" \
+          -fa "DejaVu Sans Mono" -fs 12 \
+          -geometry 90x35 \
+          -e bash -c "nexfil --help; exec bash" \
+          >/dev/null 2>&1 &
+        ;;
+        
+      13)
+        xdg-open "https://github.com/Astrosp/Awesome-OSINT-List" >/dev/null 2>&1 &
+        ;;
+
+      14)
         break
         ;;
 
